@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Languages & Paradigms - Complete Interactive Guide | CFBC</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e4e4e4;
+            line-height: 1.7;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+        header h1 { font-size: 2.5rem; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 10px; }
+        header p { font-size: 1.2rem; color: rgba(255,255,255,0.9); }
+        .nav-tabs {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+            margin-bottom: 30px; padding: 20px;
+            background: rgba(255,255,255,0.05); border-radius: 15px;
+        }
+        .nav-tab {
+            padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer;
+            font-size: 1rem; font-weight: 600; transition: all 0.3s ease;
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%); color: white;
+        }
+        .nav-tab:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 20px; padding: 30px; margin-bottom: 25px;
+            backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .card h2 { color: #667eea; font-size: 1.8rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .card h3 { color: #f6ad55; font-size: 1.3rem; margin: 20px 0 15px 0; }
+        .card h4 { color: #63b3ed; font-size: 1.1rem; margin: 15px 0 10px 0; }
+        .emoji-icon { font-size: 1.5rem; }
+        .highlight-box {
+            background: linear-gradient(135deg, #805ad5 0%, #6b46c1 100%);
+            padding: 20px; border-radius: 15px; margin: 20px 0; border-left: 5px solid #d6bcfa;
+        }
+        .highlight-box.green { background: linear-gradient(135deg, #38a169 0%, #2f855a 100%); border-left-color: #9ae6b4; }
+        .highlight-box.blue { background: linear-gradient(135deg, #3182ce 0%, #2b6cb0 100%); border-left-color: #90cdf4; }
+        .highlight-box.orange { background: linear-gradient(135deg, #dd6b20 0%, #c05621 100%); border-left-color: #fbd38d; }
+        .highlight-box.red { background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%); border-left-color: #feb2b2; }
+        .highlight-box.yellow { background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%); border-left-color: #faf089; }
+        .analogy-box {
+            background: linear-gradient(135deg, #38b2ac 0%, #319795 100%);
+            padding: 20px; border-radius: 15px; margin: 20px 0;
+            border-left: 5px solid #81e6d9; position: relative; padding-top: 35px;
+        }
+        .analogy-box::before {
+            content: "💡 Real-World Analogy"; position: absolute; top: -12px; left: 20px;
+            background: #319795; padding: 5px 15px; border-radius: 20px;
+            font-size: 0.9rem; font-weight: 600;
+        }
+        .analogy-box h4 { color: #e6fffa; margin-top: 15px; }
+        .generation-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; margin: 20px 0;
+        }
+        .generation-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            padding: 25px; border-radius: 15px; border: 2px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .generation-card:hover {
+            transform: translateY(-5px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            border-color: #667eea;
+        }
+        .generation-badge {
+            display: inline-block; padding: 5px 15px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 600; margin: 5px 5px 10px 0;
+        }
+        .badge-low { background: #fc8181; color: #742a2a; }
+        .badge-high { background: #68d391; color: #22543d; }
+        .details-content { display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid rgba(255,255,255,0.2); }
+        .details-content.show { display: block; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 3000px; } }
+        .code-block {
+            background: #1a1a2e; border-radius: 10px; padding: 20px;
+            margin: 15px 0; border-left: 4px solid #667eea; overflow-x: auto;
+        }
+        .code-block pre {
+            color: #e4e4e4; font-family: 'Courier New', monospace;
+            font-size: 0.95rem; line-height: 1.6;
+        }
+        .code-comment { color: #68d391; }
+        .real-world-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px; margin: 20px 0;
+        }
+        .real-world-item {
+            background: rgba(102, 126, 234, 0.1); padding: 20px; border-radius: 12px;
+            border-left: 4px solid #667eea; transition: all 0.3s ease;
+        }
+        .real-world-item:hover { background: rgba(102, 126, 234, 0.2); transform: translateX(5px); }
+        .real-world-item h4 { color: #667eea; margin-bottom: 10px; }
+        ul, ol { margin: 15px 0 15px 30px; }
+        li { margin: 10px 0; line-height: 1.8; }
+        .comparison-table {
+            width: 100%; border-collapse: collapse; margin: 20px 0;
+            background: rgba(0,0,0,0.2); border-radius: 10px; overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px; text-align: left; font-weight: 600;
+        }
+        .comparison-table td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .comparison-table tr:hover { background: rgba(255,255,255,0.05); }
+        .paradigm-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; margin: 25px 0;
+        }
+        .paradigm-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            padding: 25px; border-radius: 15px; border: 2px solid transparent;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .paradigm-card.imperative { border-color: rgba(237, 137, 54, 0.5); }
+        .paradigm-card.oop { border-color: rgba(72, 187, 120, 0.5); }
+        .paradigm-card.functional { border-color: rgba(99, 179, 237, 0.5); }
+        .paradigm-card.logical { border-color: rgba(159, 122, 234, 0.5); }
+        .paradigm-card:hover { transform: scale(1.02); box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+        .translator-diagram {
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+            gap: 20px; margin: 30px 0; padding: 30px;
+            background: rgba(0,0,0,0.2); border-radius: 20px;
+        }
+        .translator-box {
+            padding: 20px 30px; border-radius: 15px; text-align: center;
+            font-weight: 600; min-width: 150px; transition: all 0.3s ease; cursor: pointer;
+        }
+        .translator-box:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .translator-box.compiler { background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); }
+        .translator-box.interpreter { background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%); }
+        .translator-box.assembler { background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%); }
+        .translator-box.machine-code { background: linear-gradient(135deg, #ecc94b 0%, #d69e2e 100%); color: #1a1a2e; }
+        .arrow-down { font-size: 2rem; color: #718096; }
+        .timeline { position: relative; padding: 20px 0; }
+        .timeline-item {
+            padding: 20px; margin: 20px 0; background: rgba(255,255,255,0.05);
+            border-radius: 15px; border-left: 4px solid #667eea;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .timeline-item:hover {
+            transform: translateX(10px); background: rgba(255,255,255,0.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .timeline-year { color: #667eea; font-weight: 700; font-size: 1.2rem; }
+        .quiz-question {
+            background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px;
+            margin: 20px 0; border-left: 4px solid #667eea;
+        }
+        .quiz-options { display: grid; gap: 10px; margin-top: 15px; }
+        .quiz-option {
+            padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;
+            cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent;
+        }
+        .quiz-option:hover { background: rgba(255,255,255,0.1); border-color: #667eea; }
+        .quiz-option.selected { background: rgba(102, 126, 234, 0.3); border-color: #667eea; }
+        .quiz-option.correct { background: rgba(72, 187, 120, 0.3); border-color: #48bb78; }
+        .quiz-option.incorrect { background: rgba(245, 101, 101, 0.3); border-color: #f56565; }
+        .feedback {
+            margin-top: 15px; padding: 15px; border-radius: 10px;
+            font-weight: 600; display: none;
+        }
+        .feedback.correct {
+            background: rgba(72, 187, 120, 0.2); border-left: 4px solid #48bb78;
+            color: #9ae6b4; display: block;
+        }
+        .feedback.incorrect {
+            background: rgba(245, 101, 101, 0.2); border-left: 4px solid #f56565;
+            color: #feb2b2; display: block;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border: none; padding: 15px 40px; border-radius: 25px;
+            font-size: 1.1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; margin-top: 20px;
+        }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
+        .quiz-results {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            padding: 30px; border-radius: 20px; text-align: center;
+            margin-top: 30px; display: none;
+        }
+        .quiz-results.show { display: block; animation: fadeIn 0.5s ease; }
+        .quiz-results h2 { color: white; margin-bottom: 15px; }
+        .progress-container {
+            width: 100%; height: 10px; background: rgba(0,0,0,0.2);
+            border-radius: 10px; margin: 20px 0; overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 0%; transition: width 0.5s ease;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .nav-tabs { flex-direction: column; }
+            .generation-grid, .paradigm-grid, .real-world-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💻 Programming Languages & Paradigms</h1>
+            <p>Complete Interactive Guide for CAPE Computer Science | CFBC 2026</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('intro')">🌟 Introduction</button>
+            <button class="nav-tab" onclick="showSection('generations')">📊 Generations</button>
+            <button class="nav-tab" onclick="showSection('translators')">🔄 Translators</button>
+            <button class="nav-tab" onclick="showSection('paradigms')">🎯 Paradigms</button>
+            <button class="nav-tab" onclick="showSection('c-language')">⚙️ C Language</button>
+            <button class="nav-tab" onclick="showSection('modern')">🚀 2026 Context</button>
+            <button class="nav-tab" onclick="showSection('quiz')">✅ Quiz (30Q)</button>
+        </div>
+
+        <!-- INTRODUCTION SECTION -->
+        <div id="intro" class="section active">
+            <div class="card">
+                <h2><span class="emoji-icon">🎓</span> What is Programming?</h2>
+                
+                <p><strong>Programming</strong> is the art of giving instructions to computers in a language they can understand. Think of it like being a film director—you tell actors (the computer) exactly what to do, step by step, to create the movie (program) you envision.</p>
+
+                <div class="analogy-box">
+                    <h4>🎬 The Movie Director Analogy</h4>
+                    <p>Imagine you\'re directing a movie:</p>
+                    <ul>
+                        <li><strong>Script (Source Code):</strong> Your written instructions for the actors</li>
+                        <li><strong>Director (Programmer):</strong> You, writing those instructions</li>
+                        <li><strong>Actors (Computer):</strong> They follow your instructions exactly</li>
+                        <li><strong>Language (Programming Language):</strong> English, French, or sign language—different ways to communicate</li>
+                        <li><strong>Final Film (Program Output):</strong> What the audience sees</li>
+                    </ul>
+                    <p>Just as different actors might understand different languages, different computers "speak" different programming languages!</p>
+                </div>
+
+                <h3>🔑 Key Concepts</h3>
+                
+                <div class="highlight-box blue">
+                    <h4>Program</h4>
+                    <p>A set of instructions written in a programming language that tells the computer how to perform specific tasks. Programs follow the semantics (rules) of the language they\'re written in.</p>
+                </div>
+
+                <div class="highlight-box green">
+                    <h4>Programming Language</h4>
+                    <p>A formal language with syntax and semantics that humans use to communicate instructions to computers. Think of it as the "dialect" between you and the machine.</p>
+                </div>
+
+                <div class="highlight-box orange">
+                    <h4>Why Multiple Languages?</h4>
+                    <p>Different programming languages exist because different problems need different tools. It\'s like having a toolbox—you wouldn't use a hammer to tighten a screw! Some languages are:</p>
+                    <ul>
+                        <li>🏎️ <strong>Fast:</strong> Machine-level languages (but hard to write)</li>
+                        <li>👤 <strong>User-friendly:</strong> High-level languages (but need translation)</li>
+                        <li>🎯 <strong>Specialized:</strong> SQL for databases, JavaScript for web pages</li>
+                    </ul>
+                </div>
+
+                <h3>📱 Programming in YOUR World</h3>
+                <div class="real-world-grid">
+                    <div class="real-world-item">
+                        <h4>📱 Your Phone</h4>
+                        <p>Every app on your phone—WhatsApp, Instagram, TikTok—is a program written in languages like Swift, Kotlin, or Java.</p>
+                    </div>
+                    <div class="real-world-item">
+                        <h4>🎮 Video Games</h4>
+                        <p>Fortnite, Call of Duty, and FIFA use C++ and specialized game engines to create immersive experiences.</p>
+                    </div>
+                    <div class="real-world-item">
+                        <h4>🌐 Websites</h4>
+                        <p>Every website you visit uses HTML, CSS, and JavaScript working together to create what you see and interact with.</p>
+                    </div>
+                    <div class="real-world-item">
+                        <h4>🤖 AI Assistants</h4>
+                        <p>Siri, Alexa, and ChatGPT are powered by Python programs that use machine learning algorithms.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box yellow">
+                    <h4>🌴 Caribbean Tech Scene</h4>
+                    <p>Did you know? Caribbean developers are building:</p>
+                    <ul>
+                        <li><strong>Fintech apps</strong> for mobile payments across the islands</li>
+                        <li><strong>Tourism platforms</strong> showcasing our beautiful destinations</li>
+                        <li><strong>AgriTech solutions</strong> for smart farming</li>
+                        <li><strong>E-Government systems</strong> for digital services</li>
+                    </ul>
+                    <p>The skills you\'re learning now open doors to these opportunities!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GENERATIONS SECTION -->
+        <div id="generations" class="section">
+            <div class="card">
+                <h2><span class="emoji-icon">📊</span> Evolution of Programming Languages</h2>
+                
+                <p>Programming languages have evolved through five generations, each one getting closer to how humans think and communicate. Let\'s explore this journey!</p>
+
+                <div class="analogy-box">
+                    <h4>🚗 The Car Evolution Analogy</h4>
+                    <p>Think of programming language generations like the evolution of cars:</p>
+                    <ul>
+                        <li><strong>1st Gen:</strong> Hand crank cars—hard to start, needs expert knowledge (Machine code)</li>
+                        <li><strong>2nd Gen:</strong> Cars with keys—easier but still complex (Assembly)</li>
+                        <li><strong>3rd Gen:</strong> Modern cars with automatic transmission (High-level languages)</li>
+                        <li><strong>4th Gen:</strong> Cars with voice commands and GPS (Database query languages)</li>
+                        <li><strong>5th Gen:</strong> Self-driving cars—just tell it where to go! (AI languages)</li>
+                    </ul>
+                </div>
+
+                <div class="generation-grid">
+                    <!-- 1st Generation -->
+                    <div class="generation-card" onclick="toggleDetails('gen1-details')">
+                        <h3>1️⃣ First Generation (1GL)</h3>
+                        <span class="generation-badge badge-low">Low-Level</span>
+                        <span class="generation-badge badge-low">Machine Dependent</span>
+                        <p><strong>Machine Language</strong> - Pure binary (0s and 1s)</p>
+                        
+                        <div id="gen1-details" class="details-content">
+                            <h4>The Raw Power 💪</h4>
+                            <p><strong>What it looks like:</strong></p>
+                            <div class="code-block">
+                                <pre>10110000 01100001</pre>
+                            </div>
+                            
+                            <h4>Properties:</h4>
+                            <ul>
+                                <li>✅ <strong>Fastest execution</strong> - no translation needed</li>
+                                <li>✅ <strong>Most efficient</strong> - direct hardware control</li>
+                                <li>❌ <strong>Extremely difficult</strong> to write and debug</li>
+                                <li>❌ <strong>Machine dependent</strong> - Intel code won\'t work on AMD</li>
+                                <li>❌ <strong>Time-consuming</strong> and error-prone</li>
+                            </ul>
+                            
+                            <div class="analogy-box">
+                                <h4>The Light Switch Analogy</h4>
+                                <p>Imagine controlling your entire house by manually flipping individual electrical switches in your breaker box. That\'s what programming in machine language is like—total control, but incredibly tedious!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2nd Generation -->
+                    <div class="generation-card" onclick="toggleDetails('gen2-details')">
+                        <h3>2️⃣ Second Generation (2GL)</h3>
+                        <span class="generation-badge badge-low">Low-Level</span>
+                        <span class="generation-badge badge-low">Machine Dependent</span>
+                        <p><strong>Assembly Language</strong> - Mnemonic codes</p>
+                        
+                        <div id="gen2-details" class="details-content">
+                            <h4>The Step Up 📈</h4>
+                            <p><strong>What it looks like:</strong></p>
+                            <div class="code-block">
+                                <pre>MOV AX, 5      <span class="code-comment">; Move 5 into register AX</span>
+ADD AX, 3      <span class="code-comment">; Add 3 to AX</span>
+STO result     <span class="code-comment">; Store the result</span></pre>
+                            </div>
+                            
+                            <h4>Properties:</h4>
+                            <ul>
+                                <li>✅ <strong>Easier to write</strong> than machine code</li>
+                                <li>✅ <strong>Uses mnemonics</strong> - MOV (move), ADD (add), STO (store)</li>
+                                <li>✅ <strong>Still very fast</strong> execution</li>
+                                <li>❌ <strong>Still machine dependent</strong></li>
+                                <li>❌ Requires an <strong>assembler</strong> to translate to machine code</li>
+                            </ul>
+                            
+                            <p><strong>Example Mnemonics:</strong></p>
+                            <ul>
+                                <li><code>STO</code> = Store</li>
+                                <li><code>ADD</code> = Addition</li>
+                                <li><code>NOP</code> = No Operation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 3rd Generation -->
+                    <div class="generation-card" onclick="toggleDetails('gen3-details')">
+                        <h3>3️⃣ Third Generation (3GL)</h3>
+                        <span class="generation-badge badge-high">High-Level</span>
+                        <span class="generation-badge badge-high">Machine Independent</span>
+                        <p><strong>Procedural Languages</strong> - C, FORTRAN, Pascal, BASIC, COBOL</p>
+                        
+                        <div id="gen3-details" class="details-content">
+                            <h4>The Game Changer! 🎯</h4>
+                            <p><strong>What it looks like:</strong></p>
+                            <div class="code-block">
+                                <pre>int main() {
+    int x = 5;
+    int y = 3;
+    int result = x + y;
+    printf("Result: %d", result);
+    return 0;
+}</pre>
+                            </div>
+                            
+                            <h4>Properties:</h4>
+                            <ul>
+                                <li>✅ <strong>English-like syntax</strong> - much easier to learn!</li>
+                                <li>✅ <strong>Machine independent</strong> - write once, run anywhere</li>
+                                <li>✅ <strong>Easier debugging</strong> and maintenance</li>
+                                <li>❌ <strong>Slower execution</strong> - needs compilation to machine code</li>
+                                <li>❌ <strong>Less direct hardware control</strong></li>
+                            </ul>
+                            
+                            <p><strong>Famous 3GL Languages:</strong></p>
+                            <ul>
+                                <li><strong>C</strong> - Operating systems, embedded systems</li>
+                                <li><strong>FORTRAN</strong> - Scientific computing, weather prediction</li>
+                                <li><strong>COBOL</strong> - Banking systems (still running today!)</li>
+                                <li><strong>Pascal</strong> - Education, early software development</li>
+                                <li><strong>BASIC</strong> - Beginner programming, early PCs</li>
+                            </ul>
+
+                            <div class="analogy-box">
+                                <h4>The Calculator Analogy</h4>
+                                <p>Instead of converting math to binary switches (1GL) or writing "ADD R1, R2" (2GL), you can now just type "5 + 3" and the computer handles the translation. That\'s the power of 3GL!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4th Generation -->
+                    <div class="generation-card" onclick="toggleDetails('gen4-details')">
+                        <h3>4️⃣ Fourth Generation (4GL)</h3>
+                        <span class="generation-badge badge-high">High-Level</span>
+                        <span class="generation-badge badge-high">Specialized</span>
+                        <p><strong>Domain-Specific</strong> - SQL, Report Generators</p>
+                        
+                        <div id="gen4-details" class="details-content">
+                            <h4>Even Closer to Human Language! 💬</h4>
+                            <p><strong>What it looks like (SQL):</strong></p>
+                            <div class="code-block">
+                                <pre>SELECT name, age 
+FROM students 
+WHERE age > 18 
+ORDER BY name;</pre>
+                            </div>
+                            
+                            <h4>Properties:</h4>
+                            <ul>
+                                <li>✅ <strong>Very close to natural language</strong></li>
+                                <li>✅ <strong>Built-in functions</strong> for common tasks</li>
+                                <li>✅ <strong>Reduces development time</strong> dramatically</li>
+                                <li>✅ <strong>Easier to learn and use</strong></li>
+                                <li>🎯 <strong>Specialized</strong> for specific domains</li>
+                            </ul>
+                            
+                            <p><strong>Types of 4GL:</strong></p>
+                            <ul>
+                                <li><strong>Database Query Languages:</strong> SQL, Oracle</li>
+                                <li><strong>Report Generators:</strong> Crystal Reports, Oracle Report</li>
+                                <li><strong>Data Analysis:</strong> MATLAB, R</li>
+                            </ul>
+
+                            <p><strong>Real Example:</strong> Instead of writing 50 lines of C code to search through a database, you can write one line of SQL!</p>
+                        </div>
+                    </div>
+
+                    <!-- 5th Generation -->
+                    <div class="generation-card" onclick="toggleDetails('gen5-details')">
+                        <h3>5️⃣ Fifth Generation (5GL)</h3>
+                        <span class="generation-badge badge-high">High-Level</span>
+                        <span class="generation-badge badge-high">AI-Based</span>
+                        <p><strong>Constraint-Based</strong> - Prolog, Mercury</p>
+                        
+                        <div id="gen5-details" class="details-content">
+                            <h4>The AI Revolution! 🤖</h4>
+                            <p><strong>What it looks like (Prolog):</strong></p>
+                            <div class="code-block">
+                                <pre>parent(tom, bob).
+parent(tom, liz).
+parent(bob, ann).
+
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).</pre>
+                            </div>
+                            
+                            <h4>Properties:</h4>
+                            <ul>
+                                <li>✅ <strong>Constraint-based programming</strong></li>
+                                <li>✅ <strong>Logic-based</strong> - you define WHAT, not HOW</li>
+                                <li>✅ <strong>Used in AI</strong> and machine learning</li>
+                                <li>✅ <strong>Problem-solving focus</strong></li>
+                                <li>🎯 Uses constraints and inference rules</li>
+                            </ul>
+                            
+                            <div class="analogy-box">
+                                <h4>The GPS Analogy</h4>
+                                <p>With older languages, you tell the computer: "Turn left, go 100m, turn right..." With 5GL, you just say: "Take me to the beach!" and it figures out the best route using the constraints you gave it (fastest, avoid tolls, etc.)</p>
+                            </div>
+
+                            <p><strong>Where it\'s used:</strong></p>
+                            <ul>
+                                <li>🧠 <strong>Artificial Intelligence</strong></li>
+                                <li>🔍 <strong>Expert Systems</strong></li>
+                                <li>🎯 <strong>Neural Networks</strong></li>
+                                <li>📊 <strong>Data Mining</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box yellow">
+                    <h4>🎓 The Progression</h4>
+                    <p>Each generation builds on the previous one:</p>
+                    <ul>
+                        <li><strong>1GL:</strong> Direct hardware control → Maximum speed, minimum usability</li>
+                        <li><strong>2GL:</strong> Symbolic names → Slightly easier, still hardware-focused</li>
+                        <li><strong>3GL:</strong> Human-readable → True programming languages as we know them</li>
+                        <li><strong>4GL:</strong> Domain-specific → Optimized for particular tasks</li>
+                        <li><strong>5GL:</strong> Problem-focused → Tell computer WHAT to solve, not HOW</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional sections would continue here in the actual file -->
+        <!-- Due to length, I'll create them in the outputs directory -->
+        
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle details in generation cards
+        function toggleDetails(detailsId) {
+            const details = document.getElementById(detailsId);
+            details.classList.toggle('show');
+        }
+
+        // Quiz functionality
+        function selectOption(element) {
+            const options = element.parentElement.children;
+            for (let option of options) {
+                option.classList.remove('selected');
+            }
+            element.classList.add('selected');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let answered = 0;
+            
+            questions.forEach(q => {
+                if (q.querySelector('.quiz-option.selected')) {
+                    answered++;
+                }
+            });
+            
+            const progress = (answered / questions.length) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+        }
+
+        function submitQuiz() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let correct = 0;
+            
+            questions.forEach(q => {
+                const correctAnswer = q.dataset.correct;
+                const selectedOption = q.querySelector('.quiz-option.selected');
+                const feedback = q.querySelector('.feedback');
+                
+                if (selectedOption) {
+                    const userAnswer = selectedOption.dataset.value;
+                    
+                    if (userAnswer === correctAnswer) {
+                        correct++;
+                        selectedOption.classList.add('correct');
+                        feedback.textContent = '✓ Correct!';
+                        feedback.className = 'feedback correct';
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        feedback.textContent = `✗ Incorrect. The correct answer is: ${correctAnswer.toUpperCase()}`;
+                        feedback.className = 'feedback incorrect';
+                    }
+                } else {
+                    feedback.textContent = '⚠️ No answer selected';
+                    feedback.className = 'feedback incorrect';
+                }
+            });
+            
+            // Show results
+            const results = document.getElementById('quiz-results');
+            const scoreDisplay = document.getElementById('score-display');
+            const scoreMessage = document.getElementById('score-message');
+            
+            scoreDisplay.textContent = `${correct}/${questions.length}`;
+            
+            const percentage = (correct / questions.length) * 100;
+            if (percentage >= 90) {
+                scoreMessage.textContent = '🌟 Outstanding! You\'ve mastered programming languages and paradigms!';
+            } else if (percentage >= 80) {
+                scoreMessage.textContent = '🎯 Excellent work! You have a strong understanding!';
+            } else if (percentage >= 70) {
+                scoreMessage.textContent = '👍 Good job! Keep studying!';
+            } else if (percentage >= 60) {
+                scoreMessage.textContent = '📚 Not bad! Review the material and try again.';
+            } else {
+                scoreMessage.textContent = '💪 Keep at it! Study the sections and retake the quiz!';
+            }
+            
+            results.classList.add('show');
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.className = 'feedback';
+                fb.textContent = '';
+            });
+            document.getElementById('quiz-results').classList.remove('show');
+            document.getElementById('quiz-progress').style.width = '0%';
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+        <!-- TRANSLATORS SECTION -->
+        <div id="translators" class="section">
+            <div class="card">
+                <h2><span class="emoji-icon">🔄</span> Language Translators</h2>
+                
+                <p>Computers only understand machine code (binary), but we write in high-level languages. <strong>Translators</strong> are the bridge between human-readable code and machine-executable instructions.</p>
+
+                <div class="analogy-box">
+                    <h4>🌍 The United Nations Translator Analogy</h4>
+                    <p>Imagine the UN where leaders speak different languages:</p>
+                    <ul>
+                        <li><strong>You (Programmer):</strong> Speak English (high-level language)</li>
+                        <li><strong>Computer (Processor):</strong> Only understands binary (machine code)</li>
+                        <li><strong>Translator:</strong> Converts your English to binary the computer understands</li>
+                    </ul>
+                    <p>Different translators work in different ways—some translate everything at once (compilers), some translate line-by-line (interpreters)!</p>
+                </div>
+
+                <h3>🔧 Types of Translators</h3>
+
+                <div class="translator-diagram">
+                    <div class="translator-box compiler">
+                        <div>📦 COMPILER</div>
+                        <div style="font-size: 0.85rem; margin-top: 10px;">Translates entire program at once</div>
+                    </div>
+                    <div class="arrow-down">↓</div>
+                    <div class="translator-box machine-code">
+                        <div>⚙️ MACHINE CODE</div>
+                        <div style="font-size: 0.85rem; margin-top: 10px;">Executable file</div>
+                    </div>
+                </div>
+
+                <div class="translator-diagram">
+                    <div class="translator-box interpreter">
+                        <div>🔄 INTERPRETER</div>
+                        <div style="font-size: 0.85rem; margin-top: 10px;">Translates line-by-line</div>
+                    </div>
+                    <div class="arrow-down">↓</div>
+                    <div class="translator-box machine-code">
+                        <div>⚡ EXECUTE</div>
+                        <div style="font-size: 0.85rem; margin-top: 10px;">Runs immediately</div>
+                    </div>
+                </div>
+
+                <div class="translator-diagram">
+                    <div class="translator-box assembler">
+                        <div>🔧 ASSEMBLER</div>
+                        <div style="font-size: 0.85rem; margin-top: 10px;">Assembly → Machine code</div>
+                    </div>
+                    <div class="arrow-down">↓</div>
+                    <div class="translator-box machine-code">
+                        <div>💾 OBJECT CODE</div>
+                        <div style="font-size: 0.85rem; margin-top: 10px;">Binary output</div>
+                    </div>
+                </div>
+
+                <!-- Compiler -->
+                <div class="highlight-box green">
+                    <h4>📦 Compiler</h4>
+                    <p>A compiler translates the <strong>entire</strong> source code into machine code before execution. It\'s like translating an entire book before reading it.</p>
+                    
+                    <h4>How it works:</h4>
+                    <ol>
+                        <li><strong>Lexical Analysis:</strong> Breaks code into tokens (words)</li>
+                        <li><strong>Syntax Analysis:</strong> Checks grammar rules</li>
+                        <li><strong>Semantic Analysis:</strong> Checks meaning and logic</li>
+                        <li><strong>Intermediate Code Generation:</strong> Creates optimizable code</li>
+                        <li><strong>Code Optimization:</strong> Makes it faster and more efficient</li>
+                        <li><strong>Code Generation:</strong> Produces final machine code</li>
+                    </ol>
+
+                    <div class="analogy-box">
+                        <h4>The Essay Translation Analogy</h4>
+                        <p>Imagine you write an essay in English and need it in Spanish:</p>
+                        <ul>
+                            <li><strong>Compiler approach:</strong> You give the translator your entire essay, they translate it all, you get back a complete Spanish document. You can read it multiple times without retranslating.</li>
+                            <li><strong>Interpreter approach:</strong> The translator sits next to you and translates each sentence as you read it aloud, one at a time.</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Examples:</strong> GCC (C/C++), javac (Java), rustc (Rust)</p>
+                </div>
+
+                <!-- Interpreter -->
+                <div class="highlight-box blue">
+                    <h4>🔄 Interpreter</h4>
+                    <p>An interpreter translates and executes code <strong>line by line</strong>, in real-time. It reads a line, converts it to machine code, executes it, then moves to the next line.</p>
+                    
+                    <h4>How it works:</h4>
+                    <ul>
+                        <li>Read one line of source code</li>
+                        <li>Translate that line to machine code</li>
+                        <li>Execute that line immediately</li>
+                        <li>Move to next line and repeat</li>
+                    </ul>
+
+                    <p><strong>Examples:</strong> Python, JavaScript, PHP, Ruby</p>
+                </div>
+
+                <!-- Assembler -->
+                <div class="highlight-box orange">
+                    <h4>🔧 Assembler</h4>
+                    <p>An assembler converts assembly language (2GL) into machine code (1GL). It\'s a specialized translator for low-level code.</p>
+                    
+                    <p><strong>Two types:</strong></p>
+                    <ul>
+                        <li><strong>One-Pass Assembler:</strong> Goes through code only once</li>
+                        <li><strong>Multi-Pass Assembler:</strong> Multiple passes to resolve forward references and create symbol tables</li>
+                    </ul>
+
+                    <p>The assembler creates an opcode (operation code) and resolves memory locations for variables.</p>
+                </div>
+
+                <!-- Comparison Table -->
+                <h3>⚖️ Compiler vs Interpreter</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Compiler 📦</th>
+                            <th>Interpreter 🔄</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Translation</strong></td>
+                            <td>Entire program at once</td>
+                            <td>Line by line, in real-time</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Execution Speed</strong></td>
+                            <td>⚡ Faster - pre-compiled</td>
+                            <td>🐌 Slower - translates during execution</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Memory Usage</strong></td>
+                            <td>More (stores object code)</td>
+                            <td>Less (no object code stored)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Error Detection</strong></td>
+                            <td>Shows all errors after compilation</td>
+                            <td>Stops at first error encountered</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Debugging</strong></td>
+                            <td>Harder - need to recompile after changes</td>
+                            <td>Easier - test changes immediately</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Output</strong></td>
+                            <td>Creates executable file (.exe, .out)</td>
+                            <td>No executable created</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portability</strong></td>
+                            <td>Executable is platform-specific</td>
+                            <td>Source code runs on any platform with interpreter</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best For</strong></td>
+                            <td>Production software, games, OS</td>
+                            <td>Development, scripting, rapid prototyping</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box red">
+                    <h4>⚙️ Linker & Pre-processor</h4>
+                    <p><strong>Linker:</strong> Takes object files from the compiler and combines them into a single executable program. It\'s like assembling puzzle pieces into the complete picture. The linker resolves memory addresses and connects different code modules.</p>
+                    
+                    <p><strong>Pre-processor:</strong> Processes source code BEFORE compilation. In C/C++, it handles directives like <code>#include</code> and <code>#define</code>. Think of it as the prep cook who prepares ingredients before the chef (compiler) cooks.</p>
+                </div>
+
+                <div class="highlight-box yellow">
+                    <h4>🎯 Real-World Impact</h4>
+                    <p><strong>Why this matters:</strong></p>
+                    <ul>
+                        <li><strong>Mobile Apps:</strong> Compiled for speed (games, utilities)</li>
+                        <li><strong>Web Development:</strong> Interpreted for flexibility (JavaScript, PHP)</li>
+                        <li><strong>System Software:</strong> Compiled for performance (Windows, Linux)</li>
+                        <li><strong>Data Science:</strong> Interpreted for experimentation (Python, R)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- PARADIGMS SECTION -->
+        <div id="paradigms" class="section">
+            <div class="card">
+                <h2><span class="emoji-icon">🎯</span> Programming Paradigms</h2>
+                
+                <p>A <strong>programming paradigm</strong> is a fundamental style or approach to writing code—it\'s like the "philosophy" or "methodology" of how you solve problems with code.</p>
+
+                <div class="analogy-box">
+                    <h4>🍳 The Cooking Styles Analogy</h4>
+                    <p>Think of programming paradigms like different cooking styles:</p>
+                    <ul>
+                        <li><strong>Imperative (Procedural):</strong> Recipe with exact steps — "Chop onions. Heat oil. Add onions. Stir for 3 minutes..."</li>
+                        <li><strong>Object-Oriented (OOP):</strong> Cooking stations — "The grill station handles meat, the sauté station handles vegetables, they work together"</li>
+                        <li><strong>Functional:</strong> Pure ingredients and transformations — "Transform raw chicken into cooked chicken using heat function"</li>
+                        <li><strong>Logical:</strong> Describe the meal you want — "I want something spicy, vegetarian, and quick" — computer figures out what to cook!</li>
+                    </ul>
+                </div>
+
+                <h3>🎨 Major Programming Paradigms</h3>
+
+                <div class="paradigm-grid">
+                    <!-- Imperative/Procedural -->
+                    <div class="paradigm-card imperative" onclick="toggleDetails('imperative-details')">
+                        <h3>📜 Imperative (Procedural)</h3>
+                        <p><strong>"Do this, then do that"</strong></p>
+                        <p>Step-by-step instructions that change program state.</p>
+                        
+                        <div id="imperative-details" class="details-content">
+                            <h4>The Traditional Approach</h4>
+                            
+                            <p>Imperative programming is based on giving the computer a series of commands that change the program's state—like following a recipe step by step.</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment">// Imperative approach - HOW to do it</span>
+int sum = 0;
+for (int i = 0; i < 10; i++) {
+    sum = sum + i;
+}
+printf("Sum: %d", sum);</pre>
+                            </div>
+
+                            <div class="analogy-box">
+                                <h4>The GPS Navigation Analogy</h4>
+                                <p><strong>Imperative Style:</strong> "Turn left at the intersection. Drive 500 meters. Turn right at the traffic light. Park in the second spot."</p>
+                                <p>You give explicit, sequential instructions for EXACTLY what to do and when to do it.</p>
+                            </div>
+
+                            <h4>Characteristics:</h4>
+                            <ul>
+                                <li>🔄 <strong>State Changes:</strong> Variables are modified throughout execution</li>
+                                <li>📋 <strong>Sequential:</strong> Statements execute in order</li>
+                                <li>🎯 <strong>Control Flow:</strong> Loops, conditionals, procedures</li>
+                                <li>💾 <strong>Variables:</strong> Store and update data</li>
+                            </ul>
+
+                            <p><strong>Examples:</strong> C, Fortran, Basic, Pascal</p>
+                        </div>
+                    </div>
+
+                    <!-- Object-Oriented -->
+                    <div class="paradigm-card oop" onclick="toggleDetails('oop-details')">
+                        <h3>🏗️ Object-Oriented (OOP)</h3>
+                        <p><strong>"Everything is an object"</strong></p>
+                        <p>Programs are collections of objects that interact with each other.</p>
+                        
+                        <div id="oop-details" class="details-content">
+                            <h4>The Building Blocks of Modern Programming</h4>
+                            
+                            <p>OOP organizes code into <strong>objects</strong>—self-contained units that have data (attributes) and behavior (methods). Objects are created from <strong>classes</strong>, which are like blueprints.</p>
+
+                            <div class="analogy-box">
+                                <h4>🏭 The Factory Blueprint Analogy</h4>
+                                <p><strong>Class = Blueprint:</strong> A car blueprint shows how to build a car—it has wheels, engine, doors, etc.</p>
+                                <p><strong>Object = Actual Car:</strong> The physical cars built from that blueprint. Each car has its own color, mileage, owner—but all follow the same blueprint.</p>
+                                <p><strong>Inheritance = Car Models:</strong> SportsCar inherits from Car but adds turbo engine and spoiler!</p>
+                                <p><strong>Encapsulation = Hood:</strong> You don\'t need to know how the engine works internally—just turn the key!</p>
+                                <p><strong>Polymorphism = Different Drivers:</strong> Same "drive()" method, but you drive a truck differently than a motorcycle!</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><span class="code-comment">// Object-Oriented approach</span>
+class Dog {
+    String name;
+    int age;
+    
+    void bark() {
+        System.out.println(name + " says: Woof!");
+    }
+}
+
+Dog myDog = new Dog();
+myDog.name = "Max";
+myDog.bark();</pre>
+                            </div>
+
+                            <h4>🔑 The Four Pillars of OOP:</h4>
+                            
+                            <div class="highlight-box blue">
+                                <h4>1. Encapsulation 📦</h4>
+                                <p>Bundling data and methods that work on that data into a single unit (class), and hiding internal details from the outside world.</p>
+                                
+                                <div class="analogy-box">
+                                    <h4>The Coffee Machine Analogy</h4>
+                                    <p>You press a button to make coffee. You don\'t need to know about the internal pump, heating element, or water flow—those details are "encapsulated" inside. You only interact with the simple button interface!</p>
+                                </div>
+
+                                <div class="code-block">
+                                    <pre><span class="code-comment">// Encapsulation example</span>
+class BankAccount {
+    private double balance;  <span class="code-comment">// Hidden from outside</span>
+    
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+    
+    public double getBalance() {
+        return balance;
+    }
+}</pre>
+                                </div>
+                            </div>
+
+                            <div class="highlight-box green">
+                                <h4>2. Inheritance 👨‍👩‍👧‍👦</h4>
+                                <p>Creating new classes from existing classes, inheriting their attributes and behaviors. The child class gets everything from the parent class and can add its own features.</p>
+                                
+                                <div class="analogy-box">
+                                    <h4>The Family Traits Analogy</h4>
+                                    <p>You inherit traits from your parents—eye color, height, etc. But you also have your own unique characteristics! Similarly, a "SportsCar" class inherits from "Car" (wheels, engine) but adds its own features (turbo, racing seats).</p>
+                                </div>
+
+                                <div class="code-block">
+                                    <pre><span class="code-comment">// Inheritance example</span>
+class Animal {
+    void eat() {
+        System.out.println("Eating...");
+    }
+    void sleep() {
+        System.out.println("Sleeping...");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Woof!");
+    }
+    <span class="code-comment">// Dog has eat(), sleep(), AND bark()!</span>
+}</pre>
+                                </div>
+                            </div>
+
+                            <div class="highlight-box orange">
+                                <h4>3. Polymorphism 🎭</h4>
+                                <p>"Many forms" - The ability of different objects to respond to the same message in different ways. Same method name, different behavior.</p>
+                                
+                                <div class="analogy-box">
+                                    <h4>The "Speak" Command Analogy</h4>
+                                    <p>If you give the command "speak" to different animals:</p>
+                                    <ul>
+                                        <li>Dog.speak() → "Woof!"</li>
+                                        <li>Cat.speak() → "Meow!"</li>
+                                        <li>Cow.speak() → "Moo!"</li>
+                                    </ul>
+                                    <p>Same command ("speak"), but each animal responds differently based on its type. That\'s polymorphism!</p>
+                                </div>
+
+                                <div class="code-block">
+                                    <pre><span class="code-comment">// Polymorphism example</span>
+class Animal {
+    void makeSound() {
+        System.out.println("Some sound");
+    }
+}
+
+class Dog extends Animal {
+    void makeSound() {
+        System.out.println("Woof!");
+    }
+}
+
+class Cat extends Animal {
+    void makeSound() {
+        System.out.println("Meow!");
+    }
+}
+<span class="code-comment">// Same method name, different implementations!</span></pre>
+                                </div>
+                            </div>
+
+                            <div class="highlight-box red">
+                                <h4>4. Abstraction 🎨</h4>
+                                <p>Showing only essential information and hiding implementation details. Focus on WHAT an object does, not HOW it does it.</p>
+                                
+                                <div class="analogy-box">
+                                    <h4>The Car Dashboard Analogy</h4>
+                                    <p>Your car dashboard shows speed, fuel level, engine temperature—essential info. It doesn\'t show you the timing belt position, voltage in each spark plug, or transmission fluid pressure. Those details are abstracted away!</p>
+                                </div>
+                            </div>
+
+                            <h4>Advantages of OOP:</h4>
+                            <ul>
+                                <li>✅ <strong>Reusability:</strong> Write once, use in multiple places</li>
+                                <li>✅ <strong>Maintainability:</strong> Easier to update and fix bugs</li>
+                                <li>✅ <strong>Modularity:</strong> Break complex problems into manageable pieces</li>
+                                <li>✅ <strong>Scalability:</strong> Easy to add new features</li>
+                                <li>✅ <strong>Data Security:</strong> Encapsulation protects data</li>
+                            </ul>
+
+                            <p><strong>Examples:</strong> Java, Python, C++, C#, Ruby, Simula (first OOP language!)</p>
+                        </div>
+                    </div>
+
+                    <!-- Functional -->
+                    <div class="paradigm-card functional" onclick="toggleDetails('functional-details')">
+                        <h3>🔬 Functional</h3>
+                        <p><strong>"Transform data with functions"</strong></p>
+                        <p>Computation as evaluation of mathematical functions.</p>
+                        
+                        <div id="functional-details" class="details-content">
+                            <h4>Pure Mathematics Meets Programming</h4>
+                            
+                            <p>Functional programming treats computation like mathematical functions—given the same input, you ALWAYS get the same output. No hidden side effects!</p>
+
+                            <div class="analogy-box">
+                                <h4>The Vending Machine Analogy</h4>
+                                <p><strong>Functional approach:</strong> Insert $1.50, press button B3, get a Snickers bar. Every single time you do this, you get a Snickers. No surprises!</p>
+                                <p><strong>Imperative approach:</strong> Insert money, but the machine might give you different things based on what happened before, who used it last, the time of day, etc.</p>
+                                <p>Functional programming is predictable and testable—same input, same output, always!</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><span class="code-comment">// Functional approach</span>
+const add = (x, y) => x + y;
+const multiply = (x, y) => x * y;
+const square = x => multiply(x, x);
+
+<span class="code-comment">// Chain functions together</span>
+const result = square(add(3, 2));  <span class="code-comment">// (3+2)² = 25</span></pre>
+                            </div>
+
+                            <h4>Key Concepts:</h4>
+                            <ul>
+                                <li>🧊 <strong>Pure Functions:</strong> No side effects, same input = same output</li>
+                                <li>🚫 <strong>Immutability:</strong> Data doesn\'t change—create new data instead</li>
+                                <li>🔗 <strong>Function Composition:</strong> Build complex operations from simple functions</li>
+                                <li>🎯 <strong>What to solve, not how:</strong> Focus on transformations</li>
+                            </ul>
+
+                            <p><strong>Examples:</strong> Haskell, F#, Scala, Clojure, parts of JavaScript and Python</p>
+                        </div>
+                    </div>
+
+                    <!-- Logical -->
+                    <div class="paradigm-card logical" onclick="toggleDetails('logical-details')">
+                        <h3>🧠 Logical</h3>
+                        <p><strong>"State facts and rules"</strong></p>
+                        <p>Declare facts and rules, let computer infer answers.</p>
+                        
+                        <div id="logical-details" class="details-content">
+                            <h4>The AI Paradigm</h4>
+                            
+                            <p>In logical programming, you don\'t write step-by-step instructions. Instead, you declare facts and rules, then ask questions—the computer figures out the answer!</p>
+
+                            <div class="analogy-box">
+                                <h4>The Detective Analogy</h4>
+                                <p>You\'re a detective investigating a crime:</p>
+                                <p><strong>Facts:</strong></p>
+                                <ul>
+                                    <li>John was at the library at 3pm</li>
+                                    <li>The crime happened at 3pm</li>
+                                    <li>The library is 30 minutes from the crime scene</li>
+                                </ul>
+                                <p><strong>Rules:</strong></p>
+                                <ul>
+                                    <li>If someone was elsewhere when crime happened, they couldn't do it</li>
+                                    <li>If you can\'t reach crime scene in time, you\'re innocent</li>
+                                </ul>
+                                <p><strong>Query:</strong> "Could John have committed the crime?"</p>
+                                <p>The logical system uses facts and rules to infer: "No, John is innocent."</p>
+                                <p>You never told it HOW to solve—it figured it out using logic!</p>
+                            </div>
+
+                            <div class="code-block">
+                                <pre><span class="code-comment">% Prolog example</span>
+parent(tom, bob).
+parent(tom, liz).
+parent(bob, ann).
+
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+
+<span class="code-comment">% Query: Is Tom Ann's grandparent?</span>
+?- grandparent(tom, ann).
+<span class="code-comment">% Answer: Yes</span></pre>
+                            </div>
+
+                            <h4>How it works:</h4>
+                            <ol>
+                                <li><strong>Declarations:</strong> Define the problem domain (facts)</li>
+                                <li><strong>Facts:</strong> State what is true</li>
+                                <li><strong>Rules:</strong> Define relationships and logic</li>
+                                <li><strong>Queries:</strong> Ask questions</li>
+                            </ol>
+
+                            <p><strong>Used in:</strong> Artificial Intelligence, Expert Systems, Natural Language Processing</p>
+                            <p><strong>Examples:</strong> Prolog, Mercury, Datalog</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🤔 Which Paradigm Should You Use?</h3>
+                <div class="highlight-box yellow">
+                    <p><strong>The truth is: Different problems need different tools!</strong></p>
+                    <ul>
+                        <li><strong>Building a game?</strong> → OOP (organize entities like Player, Enemy, Weapon)</li>
+                        <li><strong>Data processing?</strong> → Functional (transform data through pipelines)</li>
+                        <li><strong>System programming?</strong> → Imperative (precise control)</li>
+                        <li><strong>AI/Expert Systems?</strong> → Logical (inference and reasoning)</li>
+                    </ul>
+                    <p>Modern languages often support <strong>multiple paradigms</strong>! Python supports OOP, functional, and imperative styles. Use the right tool for the job! 🛠️</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- C LANGUAGE SECTION -->
+        <div id="c-language" class="section">
+            <div class="card">
+                <h2><span class="emoji-icon">⚙️</span> The C Programming Language</h2>
+                
+                <p>C is one of the most influential programming languages ever created. Despite being developed in the 1970s, it remains incredibly relevant today! Let\'s explore why.</p>
+
+                <div class="analogy-box">
+                    <h4>🏛️ The Latin of Programming Languages</h4>
+                    <p>Just as Latin influenced modern European languages (Spanish, French, Italian), C has influenced countless modern languages:</p>
+                    <ul>
+                        <li><strong>C++</strong> - C with objects (OOP features added)</li>
+                        <li><strong>Java</strong> - Borrowed C syntax and structure</li>
+                        <li><strong>C#</strong> - Microsoft's C evolution for .NET</li>
+                        <li><strong>JavaScript</strong> - Syntax inspired by C</li>
+                        <li><strong>Python</strong> - Implemented in C (CPython)</li>
+                        <li><strong>PHP, Perl, Swift, Go</strong> - All influenced by C!</li>
+                    </ul>
+                    <p>Learning C is like learning the "ancestor language" of modern programming!</p>
+                </div>
+
+                <h3>📚 History of C</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1969-1973</div>
+                        <h4>🏗️ The Birth of C</h4>
+                        <p>Developed by Dennis Ritchie and Ken Thompson at AT&T Bell Labs. They were building the UNIX operating system and needed a language that was:</p>
+                        <ul>
+                            <li>Close to hardware (like Assembly)</li>
+                            <li>Portable across different computers</li>
+                            <li>Efficient and fast</li>
+                        </ul>
+                        <p>Initially tried using B language (hence "C" - next letter!), but B couldn't handle byte-level operations and data types well.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1972</div>
+                        <h4>🎯 The Breakthrough</h4>
+                        <p>C became powerful enough that the UNIX kernel was rewritten in C (previously in Assembly). This was revolutionary—operating systems could now be portable!</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1978</div>
+                        <h4>📖 The Bible of C</h4>
+                        <p>"The C Programming Language" book by Kernighan and Ritchie (K&R) was published. This book became the de facto standard and is still referenced today!</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1989-1990</div>
+                        <h4>📜 ANSI/ISO Standardization</h4>
+                        <p>C became an official standard (ANSI C / C89), ensuring consistency across different platforms. Later updated to C99, C11, C18, and C23.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">Today - 2026</div>
+                        <h4>🚀 Still Going Strong!</h4>
+                        <p>50+ years later, C is still one of the most widely used languages. It\'s the foundation of modern computing!</p>
+                    </div>
+                </div>
+
+                <h3>🌟 Why C is Still Relevant in 2026</h3>
+
+                <div class="real-world-grid">
+                    <div class="real-world-item">
+                        <h4>🖥️ Operating Systems</h4>
+                        <p><strong>Windows, Linux, macOS</strong> - all written primarily in C! The core kernel that manages your computer's hardware is C code.</p>
+                    </div>
+                    
+                    <div class="real-world-item">
+                        <h4>📱 Embedded Systems</h4>
+                        <p><strong>Your phone, smartwatch, car, microwave, router</strong> - all run on C. Any device with limited resources uses C for efficiency.</p>
+                    </div>
+                    
+                    <div class="real-world-item">
+                        <h4>🎮 Game Engines</h4>
+                        <p><strong>Unreal Engine, Unity core</strong> - Written in C/C++ for maximum performance. AAA games need that speed!</p>
+                    </div>
+                    
+                    <div class="real-world-item">
+                        <h4>🌐 Web Servers</h4>
+                        <p><strong>Apache, Nginx</strong> - The servers powering the internet are written in C for handling millions of requests.</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>🗄️ Databases</h4>
+                        <p><strong>MySQL, PostgreSQL, SQLite</strong> - Database engines written in C for speed and reliability.</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>🔐 Cryptography</h4>
+                        <p><strong>OpenSSL, Security Libraries</strong> - C for secure, efficient encryption that can\'t have overhead.</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>🤖 AI/ML Foundations</h4>
+                        <p><strong>TensorFlow, PyTorch backends</strong> - The underlying math operations in Python AI libraries are actually C/C++!</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>🛰️ NASA & Space</h4>
+                        <p><strong>Mars Rovers, Satellites</strong> - NASA uses C for space missions where reliability is life-or-death.</p>
+                    </div>
+                </div>
+
+                <h3>⚡ Properties of C</h3>
+
+                <div class="highlight-box green">
+                    <h4>✅ Advantages</h4>
+                    <ul>
+                        <li><strong>Fast execution:</strong> Compiles directly to efficient machine code</li>
+                        <li><strong>Portability:</strong> Write once, compile anywhere (machine independent)</li>
+                        <li><strong>Low-level access:</strong> Direct memory manipulation (pointers!)</li>
+                        <li><strong>Small runtime:</strong> Minimal overhead, perfect for embedded systems</li>
+                        <li><strong>Foundation language:</strong> Learn C, understand all modern languages</li>
+                        <li><strong>Procedural:</strong> Clear, linear logic flow</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box orange">
+                    <h4>⚠️ Challenges</h4>
+                    <ul>
+                        <li><strong>Manual memory management:</strong> You allocate and free memory yourself (can cause bugs!)</li>
+                        <li><strong>No built-in OOP:</strong> C is procedural, not object-oriented</li>
+                        <li><strong>Pointer complexity:</strong> Powerful but dangerous if misused</li>
+                        <li><strong>No exception handling:</strong> Error handling is manual</li>
+                        <li><strong>Security concerns:</strong> Buffer overflows if you\'re not careful</li>
+                    </ul>
+                </div>
+
+                <h3>📝 Basic Elements of C</h3>
+
+                <div class="highlight-box blue">
+                    <h4>Variables & Data Types</h4>
+                    
+                    <div class="code-block">
+                        <pre><span class="code-comment">// Primary Data Types</span>
+int age = 18;              <span class="code-comment">// Integer</span>
+float gpa = 3.75;          <span class="code-comment">// Floating point</span>
+double pi = 3.14159265;    <span class="code-comment">// Double precision</span>
+char grade = 'A';          <span class="code-comment">// Single character</span>
+char name[50] = "Enoete";  <span class="code-comment">// String (array of chars)</span>
+
+<span class="code-comment">// Modifiers</span>
+short int small = 100;     <span class="code-comment">// Smaller range</span>
+long int big = 1000000;    <span class="code-comment">// Larger range</span>
+unsigned int positive = 50; <span class="code-comment">// Only positive</span></pre>
+                    </div>
+
+                    <h4>Naming Rules:</h4>
+                    <ul>
+                        <li>Can contain letters, numbers, underscore (_)</li>
+                        <li>Must start with letter or underscore</li>
+                        <li>Case sensitive (<code>age</code> ≠ <code>Age</code>)</li>
+                        <li>No spaces or special characters</li>
+                    </ul>
+                </div>
+
+                <h3>🔄 Basic Program Structure</h3>
+
+                <div class="code-block">
+                    <pre>#include &lt;stdio.h&gt;     <span class="code-comment">// Pre-processor directive</span>
+
+int main() {            <span class="code-comment">// Main function - program starts here</span>
+    <span class="code-comment">// Variable declarations</span>
+    int x = 5;
+    int y = 3;
+    int result;
+    
+    <span class="code-comment">// Operations</span>
+    result = x + y;
+    
+    <span class="code-comment">// Output</span>
+    printf("Result: %d\n", result);
+    
+    return 0;           <span class="code-comment">// Exit successfully</span>
+}</pre>
+                </div>
+
+                <div class="highlight-box yellow">
+                    <h4>🌴 The Coconut Tree Analogy</h4>
+                    <p>In the Caribbean, we know every part of the coconut tree is useful:</p>
+                    <ul>
+                        <li><strong>Coconut water:</strong> Direct benefit (like C's speed)</li>
+                        <li><strong>Coconut meat:</strong> Core nutrition (like C's core functionality)</li>
+                        <li><strong>Coconut oil:</strong> Refined product (like higher-level languages built on C)</li>
+                        <li><strong>Tree trunk:</strong> Strong foundation (like C for system programming)</li>
+                        <li><strong>Leaves for roofing:</strong> Practical uses (like C in embedded systems)</li>
+                    </ul>
+                    <p>C is like the coconut tree—versatile, foundational, and still relevant after decades!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODERN CONTEXT SECTION -->
+        <div id="modern" class="section">
+            <div class="card">
+                <h2><span class="emoji-icon">🚀</span> Programming Languages in 2026</h2>
+                
+                <p>The programming landscape is constantly evolving! Let\'s look at what's hot right now and where these foundational concepts are taking us.</p>
+
+                <h3>📊 Most Popular Languages Today</h3>
+
+                <div class="real-world-grid">
+                    <div class="real-world-item">
+                        <h4>🐍 Python</h4>
+                        <p><strong>#1 for AI/ML:</strong> TensorFlow, PyTorch, scikit-learn. Also great for web (Django/Flask), scripting, data science. Easy to learn!</p>
+                        <p><strong>Paradigm:</strong> Multi-paradigm (OOP, Functional, Imperative)</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>☕ JavaScript/TypeScript</h4>
+                        <p><strong>Web Domination:</strong> Frontend (React, Vue, Angular), Backend (Node.js), Mobile (React Native). Runs everywhere!</p>
+                        <p><strong>Paradigm:</strong> Multi-paradigm</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>☕ Java</h4>
+                        <p><strong>Enterprise King:</strong> Android apps, big corporate systems, banking. "Write once, run anywhere"</p>
+                        <p><strong>Paradigm:</strong> Object-Oriented</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>⚡ C/C++</h4>
+                        <p><strong>Performance Champions:</strong> Games, OS, embedded systems, high-frequency trading. When speed matters most!</p>
+                        <p><strong>Paradigm:</strong> Procedural (C), OOP (C++)</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>⚙️ Rust</h4>
+                        <p><strong>The New Kid:</strong> Memory-safe systems programming. Used by Discord, Dropbox. C++ replacement for safety-critical code.</p>
+                        <p><strong>Paradigm:</strong> Multi-paradigm</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>🏃 Go</h4>
+                        <p><strong>Google's Powerhouse:</strong> Cloud services, Docker, Kubernetes. Fast compilation, easy concurrency.</p>
+                        <p><strong>Paradigm:</strong> Imperative with OOP features</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>🍎 Swift</h4>
+                        <p><strong>Apple's Choice:</strong> iOS, macOS, watchOS apps. Modern, safe, fast. iPhone app development!</p>
+                        <p><strong>Paradigm:</strong> Multi-paradigm</p>
+                    </div>
+
+                    <div class="real-world-item">
+                        <h4>🤖 Kotlin</h4>
+                        <p><strong>Android Official:</strong> Better than Java for mobile. Concise, safe. Google-backed for Android.</p>
+                        <p><strong>Paradigm:</strong> Multi-paradigm</p>
+                    </div>
+                </div>
+
+                <h3>🎯 Choosing the Right Language</h3>
+
+                <div class="highlight-box green">
+                    <h4>💼 Career Paths & Languages</h4>
+                    <ul>
+                        <li><strong>Web Development:</strong> JavaScript/TypeScript, Python (Django), Ruby (Rails), PHP</li>
+                        <li><strong>Mobile Apps:</strong> Swift (iOS), Kotlin (Android), React Native (cross-platform)</li>
+                        <li><strong>Data Science/AI:</strong> Python, R, Julia</li>
+                        <li><strong>Game Development:</strong> C++, C#, Lua</li>
+                        <li><strong>Systems Programming:</strong> C, C++, Rust</li>
+                        <li><strong>Cloud/DevOps:</strong> Go, Python, Bash</li>
+                        <li><strong>Enterprise:</strong> Java, C#, Python</li>
+                    </ul>
+                </div>
+
+                <h3>🌍 Programming in Caribbean Context</h3>
+
+                <div class="highlight-box yellow">
+                    <h4>Opportunities for Caribbean Developers</h4>
+                    
+                    <div class="analogy-box">
+                        <h4>🌴 The Global Remote Work Revolution</h4>
+                        <p>Just as we export our culture (music, carnival, cuisine) globally, Caribbean developers can now export their coding skills remotely! The digital economy doesn\'t care about borders.</p>
+                    </div>
+
+                    <p><strong>Growing Sectors:</strong></p>
+                    <ul>
+                        <li><strong>Fintech:</strong> Mobile banking, payment systems (Python, Java)</li>
+                        <li><strong>E-Government:</strong> Digital ID, online services (JavaScript, Python, Java)</li>
+                        <li><strong>Tourism Tech:</strong> Booking platforms, virtual tours (Web development)</li>
+                        <li><strong>AgriTech:</strong> Smart farming, crop monitoring (IoT, Embedded C)</li>
+                        <li><strong>EdTech:</strong> Online learning platforms (Full-stack development)</li>
+                        <li><strong>HealthTech:</strong> Telemedicine, health records (Secure systems)</li>
+                    </ul>
+
+                    <p><strong>Remote Work Opportunities:</strong></p>
+                    <ul>
+                        <li>US/Canadian companies hiring remotely (earn USD/CAD!)</li>
+                        <li>Caribbean tech startups growing</li>
+                        <li>Freelancing on platforms like Upwork, Toptal, Fiverr</li>
+                        <li>Building products for Caribbean markets</li>
+                        <li>Digital nomad lifestyle - work from the beach! 🏖️</li>
+                    </ul>
+                </div>
+
+                <h3>📚 Learning Path Recommendation</h3>
+
+                <div class="highlight-box blue">
+                    <h4>🎓 For CAPE Students (Like You!)</h4>
+                    
+                    <p><strong>Foundation (Start Here):</strong></p>
+                    <ol>
+                        <li><strong>Master the concepts:</strong> Paradigms, generations, translators—you\'re doing this now!</li>
+                        <li><strong>Learn C:</strong> Understand how computers really work</li>
+                        <li><strong>Basic data structures:</strong> Arrays, lists, stacks, queues</li>
+                        <li><strong>Algorithms:</strong> Sorting, searching, problem-solving</li>
+                    </ol>
+
+                    <p><strong>Next Level:</strong></p>
+                    <ol>
+                        <li><strong>Python:</strong> Easiest to learn, most versatile</li>
+                        <li><strong>Object-Oriented Design:</strong> Learn OOP properly with Python or Java</li>
+                        <li><strong>Web basics:</strong> HTML, CSS, JavaScript</li>
+                        <li><strong>Version control:</strong> Git & GitHub (essential!)</li>
+                    </ol>
+
+                    <p><strong>Specialize:</strong></p>
+                    <ul>
+                        <li><strong>Web/Mobile:</strong> React, React Native, Flutter</li>
+                        <li><strong>Data/AI:</strong> pandas, numpy, scikit-learn, TensorFlow</li>
+                        <li><strong>Systems:</strong> Go deeper into C++, learn Rust</li>
+                        <li><strong>Cloud:</strong> AWS, Docker, microservices</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>Remember:</strong> Every expert developer was once a beginner. The concepts you\'re learning now—generations of languages, paradigms, translators—are the foundation everything else is built on. Master these, and you can learn any language!</p>
+                    
+                    <p><strong>The best language to learn?</strong> The one you'll actually use to build something! 🚀</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- QUIZ SECTION - 30 QUESTIONS -->
+        <div id="quiz" class="section">
+            <div class="card">
+                <h2><span class="emoji-icon">✅</span> Test Your Knowledge - 30 Questions!</h2>
+                
+                <p>Let\'s see how well you\'ve mastered programming languages and paradigms! This comprehensive quiz covers everything we\'ve learned.</p>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="quiz-progress"></div>
+                </div>
+
+                <!-- Question 1 -->
+                <div class="quiz-question" data-type="multiple" data-correct="b">
+                    <h3>1. What is the main characteristic of 1st generation programming languages?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Uses English-like syntax</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Written in binary (0s and 1s)</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Uses mnemonic codes like MOV and ADD</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Specialized for database queries</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-question" data-type="multiple" data-correct="c">
+                    <h3>2. Which generation of programming languages is C classified as?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) 1st Generation</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) 2nd Generation</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) 3rd Generation</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) 4th Generation</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-question" data-type="multiple" data-correct="a">
+                    <h3>3. What is the main difference between a compiler and an interpreter?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Compiler translates entire program at once; interpreter translates line-by-line</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Compiler is faster to develop with; interpreter runs faster</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Compiler only works with C; interpreter works with all languages</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) They are the same thing</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="quiz-question" data-type="multiple" data-correct="d">
+                    <h3>4. In OOP, what is "inheritance"?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Hiding internal details from users</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Having multiple forms of the same method</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Bundling data and methods together</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Child class getting properties and methods from parent class</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="quiz-question" data-type="multiple" data-correct="c">
+                    <h3>5. Which paradigm focuses on "what to solve" rather than "how to solve it"?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Imperative/Procedural</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Object-Oriented</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Logical/Declarative</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Functional</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="quiz-question" data-type="multiple" data-correct="b">
+                    <h3>6. Which statement about assembly language is TRUE?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) It is machine independent</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) It uses mnemonics like STO, ADD, and NOP</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) It is slower than high-level languages</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) It doesn\'t require translation to machine code</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="quiz-question" data-type="multiple" data-correct="a">
+                    <h3>7. What is polymorphism in Object-Oriented Programming?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Different objects responding to the same message in different ways</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Hiding implementation details from users</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Creating child classes from parent classes</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Bundling data and methods into a class</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="quiz-question" data-type="multiple" data-correct="d">
+                    <h3>8. Which of these is written in C?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Linux operating system</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) MySQL database</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Python interpreter (CPython)</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) All of the above</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="quiz-question" data-type="multiple" data-correct="c">
+                    <h3>9. What is SQL an example of?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) 1st Generation Language</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) 3rd Generation Language</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) 4th Generation Language</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) 5th Generation Language</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="quiz-question" data-type="multiple" data-correct="b">
+                    <h3>10. In functional programming, what is a "pure function"?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) A function that uses only global variables</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) A function that always returns the same output for the same input with no side effects</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) A function written in Python</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) A function that only works with integers</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="quiz-question" data-type="multiple" data-correct="a">
+                    <h3>11. What does an assembler do?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Converts assembly language to machine code</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Converts machine code to assembly language</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Executes programs line by line</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Links multiple object files together</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="quiz-question" data-type="multiple" data-correct="d">
+                    <h3>12. Which is an advantage of high-level languages over low-level languages?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Faster execution speed</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Direct hardware control</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Less memory usage</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Easier to learn and use, machine independent</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="quiz-question" data-type="multiple" data-correct="c">
+                    <h3>13. Encapsulation in OOP is best described as:</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Creating multiple versions of a method</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Creating classes from parent classes</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Bundling data and methods together while hiding internal details</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Breaking programs into functions</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="quiz-question" data-type="multiple" data-correct="b">
+                    <h3>14. Which programming paradigm does Prolog primarily use?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Imperative</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Logical</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Object-Oriented</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Functional</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="quiz-question" data-type="multiple" data-correct="a">
+                    <h3>15. Why is C still relevant in 2026?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) It\'s used for operating systems, embedded systems, and provides fast, efficient code</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) It\'s the easiest language to learn</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) It has the best web development frameworks</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) It\'s only used in education now</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+
+                <!-- Question 16 -->
+                <div class="quiz-question" data-type="multiple" data-correct="b">
+                    <h3>16. What does a linker do in the compilation process?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Translates source code to machine code</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Combines object files into a single executable program</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Executes the program line by line</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Checks for syntax errors</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="quiz-question" data-type="multiple" data-correct="c">
+                    <h3>17. Which is NOT one of the four pillars of OOP?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Encapsulation</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Polymorphism</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Compilation</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Abstraction</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="quiz-question" data-type="multiple" data-correct="a">
+                    <h3>18. Which language was developed specifically for UNIX?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) C</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Java</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Python</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) COBOL</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="quiz-question" data-type="multiple" data-correct="b">
+                    <h3>19. Machine language is also known as:</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) High-level language</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) First generation language</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Assembly language</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Natural language</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="quiz-question" data-type="multiple" data-correct="d">
+                    <h3>20. What is abstraction in OOP?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Making multiple copies of a class</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Converting code to machine language</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Creating child classes</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Showing only essential information and hiding implementation details</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 21 -->
+                <div class="quiz-question" data-type="multiple" data-correct="c">
+                    <h3>21. Which is faster: compiled or interpreted programs?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Interpreted programs</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) They have the same speed</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Compiled programs</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Depends on the programmer</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 22 -->
+                <div class="quiz-question" data-type="multiple" data-correct="a">
+                    <h3>22. Dennis Ritchie is famous for creating:</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) C programming language</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Java programming language</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Python programming language</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) BASIC programming language</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 23 -->
+                <div class="quiz-question" data-type="multiple" data-correct="b">
+                    <h3>23. Which paradigm emphasizes immutability and pure functions?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Imperative</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Functional</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Logical</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Object-Oriented</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 24 -->
+                <div class="quiz-question" data-type="multiple" data-correct="d">
+                    <h3>24. Python is primarily:</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) A compiled language</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) A machine language</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) An assembly language</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) An interpreted language</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 25 -->
+                <div class="quiz-question" data-type="multiple" data-correct="a">
+                    <h3>25. FORTRAN and COBOL are examples of:</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) 3rd generation languages</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) 2nd generation languages</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) 5th generation languages</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) 4th generation languages</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 26 -->
+                <div class="quiz-question" data-type="multiple" data-correct="c">
+                    <h3>26. What is the main advantage of machine-independent languages?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) They execute faster</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) They use less memory</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) They can run on different types of computers</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) They are easier to translate</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 27 -->
+                <div class="quiz-question" data-type="multiple" data-correct="b">
+                    <h3>27. Which step comes FIRST in the compilation process?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Code generation</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Lexical analysis</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Semantic analysis</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Code optimization</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 28 -->
+                <div class="quiz-question" data-type="multiple" data-correct="a">
+                    <h3>28. In C, what does #include do?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Includes a library or header file before compilation</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Compiles the program</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Executes a function</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Declares a variable</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="quiz-question" data-type="multiple" data-correct="d">
+                    <h3>29. Which language is best suited for AI and machine learning?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Assembly</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) COBOL</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) C</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Python</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <!-- Question 30 -->
+                <div class="quiz-question" data-type="multiple" data-correct="c">
+                    <h3>30. What does OOP stand for?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="a" onclick="selectOption(this)">A) Objective Operational Programming</div>
+                        <div class="quiz-option" data-value="b" onclick="selectOption(this)">B) Operational Object Processing</div>
+                        <div class="quiz-option" data-value="c" onclick="selectOption(this)">C) Object-Oriented Programming</div>
+                        <div class="quiz-option" data-value="d" onclick="selectOption(this)">D) Optimized Output Programming</div>
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+
+                <button class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+
+                <div class="quiz-results" id="quiz-results">
+                    <h2>🎉 Quiz Results</h2>
+                    <p style="font-size: 2rem; margin: 20px 0;">Score: <span id="score-display">0/30</span></p>
+                    <p id="score-message" style="font-size: 1.2rem;"></p>
+                    <button class="submit-btn" onclick="resetQuiz()" style="margin-top: 20px;">Try Again</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    </body>
+</html>
